@@ -1,0 +1,16 @@
+{
+  "name": "sports-data-api",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "odds-api": "node --env-file=.env src/aggregators/the-odds-api.mjs",
+    "caliente": "node --env-file=.env src/direct/caliente.mjs",
+    "codere:discover": "node --env-file=.env src/direct/codere-discovery.mjs",
+    "test:caliente-parser": "node src/direct/caliente-parser.test.mjs",
+    "compare:mlb": "node src/comparison/compare-caliente-vs-odds-api.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}

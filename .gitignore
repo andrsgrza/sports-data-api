@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+
+output/
+screenshots/
+*.log
+
+playwright-report/
+test-results/
+
+.cache/
