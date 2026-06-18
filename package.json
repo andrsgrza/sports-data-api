@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "caliente": "node --env-file=.env src/direct/caliente-category-parser.mjs",
+    "caliente:mlb": "node --env-file=.env src/direct/caliente-category-parser.mjs --category \"MLB\"",
+    "caliente:list": "node --env-file=.env src/direct/caliente-category-parser.mjs --list-categories",
     "odds-api": "node --env-file=.env src/aggregators/the-odds-api.mjs",
-    "caliente": "node --env-file=.env src/direct/caliente.mjs",
-    "codere:discover": "node --env-file=.env src/direct/codere-discovery.mjs",
-    "test:caliente-parser": "node src/direct/caliente-parser.test.mjs",
-    "compare:mlb": "node src/comparison/compare-caliente-vs-odds-api.mjs"
+    "compare:mlb": "node src/comparison/compare-caliente-vs-odds-api.mjs",
+    "debug:caliente:dom": "node --env-file=.env src/direct/debug/caliente-dom-discovery.mjs",
+    "debug:caliente:tabs": "node --env-file=.env src/direct/debug/caliente-category-tabs-discovery.mjs",
+    "debug:codere": "node --env-file=.env src/direct/debug/codere-discovery.mjs"
   },
   "dependencies": {
     "playwright": "^1.58.2"
