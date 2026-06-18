@@ -2,6 +2,8 @@ import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { normalizeCalienteRowsToCanonical } from "../odds/normalize/caliente.mjs";
+
 const OUTPUT_DIR = path.resolve("output");
 
 const TARGET_URL =
@@ -1007,13 +1009,26 @@ try {
         `caliente-category-${slug}-flat.json`,
       );
 
+      const canonicalOutputPath = path.join(
+        OUTPUT_DIR,
+        `caliente-category-${slug}-canonical.json`,
+      );
+
       const flatRows = flattenWorldCup(worldCup);
+
+      const canonicalRows = normalizeCalienteRowsToCanonical(flatRows);
 
       await writeFile(outputPath, JSON.stringify(worldCup, null, 2), "utf8");
 
       await writeFile(
         flatOutputPath,
         JSON.stringify(flatRows, null, 2),
+        "utf8",
+      );
+
+      await writeFile(
+        canonicalOutputPath,
+        JSON.stringify(canonicalRows, null, 2),
         "utf8",
       );
 
@@ -1033,10 +1048,12 @@ try {
       console.log("");
       console.log(`Saved ${outputPath}`);
       console.log(`Saved ${flatOutputPath}`);
+      console.log(`Saved ${canonicalOutputPath}`);
       console.log(`Groups: ${groupCount}`);
       console.log(`Group teams: ${groupTeamCount}`);
       console.log(`Champion selections: ${championSelectionCount}`);
       console.log(`Flat rows: ${flatRows.length}`);
+      console.log(`Canonical rows: ${canonicalRows.length}`);
     } else {
       const parsedEvents = await parseStandardCategory(category.title);
 
@@ -1059,13 +1076,26 @@ try {
         `caliente-category-${slug}-flat.json`,
       );
 
+      const canonicalOutputPath = path.join(
+        OUTPUT_DIR,
+        `caliente-category-${slug}-canonical.json`,
+      );
+
       const flatRows = flattenStandardEvents(events);
+
+      const canonicalRows = normalizeCalienteRowsToCanonical(flatRows);
 
       await writeFile(outputPath, JSON.stringify(events, null, 2), "utf8");
 
       await writeFile(
         flatOutputPath,
         JSON.stringify(flatRows, null, 2),
+        "utf8",
+      );
+
+      await writeFile(
+        canonicalOutputPath,
+        JSON.stringify(canonicalRows, null, 2),
         "utf8",
       );
 
@@ -1083,10 +1113,12 @@ try {
       console.log("");
       console.log(`Saved ${outputPath}`);
       console.log(`Saved ${flatOutputPath}`);
+      console.log(`Saved ${canonicalOutputPath}`);
       console.log(`Events: ${events.length}`);
       console.log(`Markets: ${marketCount}`);
       console.log(`Selections: ${selectionCount}`);
       console.log(`Flat rows: ${flatRows.length}`);
+      console.log(`Canonical rows: ${canonicalRows.length}`);
     }
   }
 } finally {

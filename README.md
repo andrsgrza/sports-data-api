@@ -22,7 +22,7 @@ Add `THE_ODDS_API_KEY` to `.env`.
 ### 1. Fetch Caliente MLB Odds
 
 ```bash
-HEADLESS=false node --env-file=.env src/direct/caliente-category-parser.mjs --category "MLB"
+HEADLESS=false yarn odds fetch --source caliente --sport baseball_mlb
 ```
 
 Generated files:
@@ -30,6 +30,7 @@ Generated files:
 ```text
 output/caliente-category-mlb-events.json
 output/caliente-category-mlb-flat.json
+output/caliente-category-mlb-canonical.json
 output/caliente-category-mlb.png
 ```
 
@@ -38,7 +39,7 @@ Caliente may require `HEADLESS=false` because of browser verification.
 ### 2. Fetch The Odds API MLB Odds
 
 ```bash
-yarn odds-api --sport baseball_mlb --regions us --markets h2h
+yarn odds fetch --source the-odds-api --sport baseball_mlb --regions us --markets h2h
 ```
 
 Generated files:
@@ -47,13 +48,31 @@ Generated files:
 output/the-odds-api-baseball_mlb-sport-check.json
 output/the-odds-api-baseball_mlb-raw.json
 output/the-odds-api-baseball_mlb-normalized.json
+output/the-odds-api-baseball_mlb-canonical.json
 output/the-odds-api-baseball_mlb-bookmakers.json
 ```
 
 The script validates the requested sport through `/v4/sports/?all=true`, then
 fetches odds and saves normalized rows plus bookmaker metadata.
 
-### 3. Compare Caliente vs The Odds API
+### 3. Compare Canonical Odds
+
+```bash
+yarn odds compare --direct caliente --external the-odds-api --sport baseball_mlb
+```
+
+Generated file:
+
+```text
+output/comparison-canonical-mlb.json
+```
+
+Matching uses unordered team names plus the closest commence time, with a
+default tolerance of 15 minutes. The `opportunities` output field is retained
+for schema stability and currently means selections where Caliente has the best
+or tied price versus external bookmakers.
+
+The legacy comparison command is still available for parity checks:
 
 ```bash
 yarn compare:mlb
@@ -65,19 +84,22 @@ Generated file:
 output/comparison-caliente-vs-odds-api-mlb.json
 ```
 
-Matching uses unordered team names plus the closest commence time, with a
-default tolerance of 15 minutes. The `opportunities` output field is retained
-for schema stability and currently means selections where Caliente has the best
-or tied price versus external bookmakers.
+See `docs/UNIFIED_ODDS_API.md` for the canonical row contract used by current
+and future sources.
 
 ## Package Scripts
 
 ```bash
+yarn odds help
+yarn odds fetch --source caliente --sport baseball_mlb
+yarn odds fetch --source the-odds-api --sport baseball_mlb --regions us --markets h2h
+yarn odds compare --direct caliente --external the-odds-api --sport baseball_mlb
 yarn caliente --category "MLB"
 yarn caliente:mlb
 yarn caliente:list
 yarn odds-api --sport baseball_mlb --regions us --markets h2h
 yarn compare:mlb
+yarn compare:mlb:canonical
 yarn debug:caliente:dom
 yarn debug:caliente:tabs --category "MUNDIAL 2026"
 yarn debug:codere
