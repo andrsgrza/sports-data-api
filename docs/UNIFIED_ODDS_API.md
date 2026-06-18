@@ -11,6 +11,9 @@ normalization and comparison. Each source can keep its raw/provider-specific
 outputs, but it should also emit canonical rows that downstream comparison code
 can consume without knowing the original source shape.
 
+For command-by-command API details, external endpoints, output locations, and
+output schemas, see `docs/ODDS_API_REFERENCE.md`.
+
 ## Unified CLI
 
 Use `yarn odds` as the preferred interface for fetching and comparing odds.
