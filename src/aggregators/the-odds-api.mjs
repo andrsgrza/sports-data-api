@@ -1,4 +1,5 @@
 import { nowIso, saveJson } from "../common.mjs";
+import { normalizeTheOddsApiRowsToCanonical } from "../odds/normalize/the-odds-api.mjs";
 
 const API_BASE_URL = "https://api.the-odds-api.com/v4";
 
@@ -246,6 +247,8 @@ async function fetchOdds({ apiKey, sportKey, regions, markets }) {
     capturedAt,
   });
 
+  const canonical = normalizeTheOddsApiRowsToCanonical(normalized);
+
   const bookmakers = [
     ...new Set(normalized.map((item) => item.bookmaker)),
   ].sort();
@@ -253,6 +256,8 @@ async function fetchOdds({ apiKey, sportKey, regions, markets }) {
   await saveJson(`${outputPrefix}-raw.json`, rawEvents);
 
   await saveJson(`${outputPrefix}-normalized.json`, normalized);
+
+  await saveJson(`${outputPrefix}-canonical.json`, canonical);
 
   await saveJson(`${outputPrefix}-bookmakers.json`, {
     capturedAt,
@@ -284,6 +289,7 @@ async function fetchOdds({ apiKey, sportKey, regions, markets }) {
   console.log(`Saved ${outputPrefix}-sport-check.json`);
   console.log(`Saved ${outputPrefix}-raw.json`);
   console.log(`Saved ${outputPrefix}-normalized.json`);
+  console.log(`Saved ${outputPrefix}-canonical.json`);
   console.log(`Saved ${outputPrefix}-bookmakers.json`);
 
   if (!rawEvents.length) {
