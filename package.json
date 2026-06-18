@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "odds": "node --env-file=.env src/odds/cli.mjs",
+    "historical": "node --env-file=.env src/historical/cli.mjs",
     "caliente": "node --env-file=.env src/direct/caliente-category-parser.mjs",
     "caliente:mlb": "node --env-file=.env src/direct/caliente-category-parser.mjs --category \"MLB\"",
     "caliente:list": "node --env-file=.env src/direct/caliente-category-parser.mjs --list-categories",
