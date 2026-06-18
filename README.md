@@ -87,6 +87,30 @@ output/comparison-caliente-vs-odds-api-mlb.json
 See `docs/UNIFIED_ODDS_API.md` for the canonical row contract used by current
 and future sources.
 
+## Historical Liga MX Flow
+
+Historical results and match statistics use a separate CLI from current odds:
+
+```bash
+yarn historical help
+yarn historical leagues --source api-football --country Mexico
+yarn historical leagues --source sportmonks --country Mexico
+yarn historical probe --source api-football --league liga_mx
+yarn historical fetch --source api-football --league liga_mx --season 2024 --include fixtures --limit 10
+yarn historical fetch --source api-football --league liga_mx --season 2024 --include statistics --limit 5
+yarn historical coverage --league liga_mx --seasons 2024
+```
+
+Provider keys are required for live API tests:
+
+```text
+API_FOOTBALL_KEY=
+SPORTMONKS_API_TOKEN=
+```
+
+See `docs/HISTORICAL_LIGA_MX.md` for the historical canonical match contract,
+provider evaluation criteria, and output paths.
+
 ## Package Scripts
 
 ```bash
@@ -94,6 +118,7 @@ yarn odds help
 yarn odds fetch --source caliente --sport baseball_mlb
 yarn odds fetch --source the-odds-api --sport baseball_mlb --regions us --markets h2h
 yarn odds compare --direct caliente --external the-odds-api --sport baseball_mlb
+yarn historical help
 yarn caliente --category "MLB"
 yarn caliente:mlb
 yarn caliente:list
