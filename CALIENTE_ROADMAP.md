@@ -248,9 +248,9 @@ src/
 
 Backup recomendado:
 
-```bash
-cp src/direct/caliente-category-parser.mjs \
-  src/archive/caliente-category-parser.pre-refactor.mjs
+```text
+Crear un commit antes de refactorizar y usar git history si se necesita volver a
+una versión previa.
 ```
 
 ### Regresiones mínimas después de cada fase
@@ -413,19 +413,6 @@ src/direct/debug/codere-discovery.mjs
 src/aggregators/the-odds-api.mjs
 src/common.mjs
 ```
-
-## Archivados o experimentales
-
-```text
-src/archive/caliente-parser-expanded.mjs
-src/archive/caliente-parser.mjs
-src/archive/caliente-parser.old.mjs
-src/archive/caliente-parser.stable.mjs
-src/archive/caliente-parser.test.mjs
-src/archive/caliente.mjs
-```
-
----
 
 # Definición de éxito del sub-POC
 
